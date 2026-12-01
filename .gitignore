@@ -66,3 +66,8 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# Berkas data SiPus (dibuat otomatis saat program dijalankan)
+sipus_data.txt
+uji_data.txt
+uji_rusak.txt
