@@ -125,7 +125,6 @@ void tampilBuku(const DaftarBuku& d) {
          << " | Kapasitas array: " << d.kapasitas << "\n";
 }
 
-// F5: huruf A-Z diubah menjadi a-z, karakter lain dibiarkan
 string hurufKecil(const string& s) {
     string hasil = s;
     for (int i = 0; i < (int)hasil.length(); i++) {
@@ -136,13 +135,11 @@ string hurufKecil(const string& s) {
     return hasil;
 }
 
-// F5: true kalau kata ada di dalam judul (huruf besar/kecil diabaikan)
 bool judulCocok(const string& judul, const string& kata) {
     if (kata == "") return false;
     return hurufKecil(judul).find(hurufKecil(kata)) != string::npos;
 }
 
-// F5: menampilkan semua buku yang judulnya memuat kata tertentu
 void cariJudul(const DaftarBuku& d, const string& kata) {
     int ketemu = 0;
     for (int i = 0; i < d.n; i++) {
@@ -159,8 +156,6 @@ void cariJudul(const DaftarBuku& d, const string& kata) {
     }
 }
 
-// F5: binary search rekursif, arr harus sudah urut berdasarkan kode.
-// Hasilnya indeks buku, atau -1 kalau kode tidak ada.
 int binarySearchKode(const Buku arr[], int kiri,
                      int kanan, const string& kode) {
     if (kiri > kanan) return -1;                    // kasus dasar: habis
@@ -172,9 +167,6 @@ int binarySearchKode(const Buku arr[], int kiri,
     return binarySearchKode(arr, tengah + 1, kanan, kode);
 }
 
-// F6: true kalau buku a harus berada sebelum buku b.
-// kriteria 0 = kode, 1 = judul, 2 = jumlah dipinjam (terbanyak dulu).
-// Kalau nilainya sama, urutan ditentukan oleh kode.
 static bool lebihDulu(const Buku& a, const Buku& b, int kriteria) {
     if (kriteria == 1) {
         string ja = hurufKecil(a.judul), jb = hurufKecil(b.judul);
@@ -187,7 +179,6 @@ static bool lebihDulu(const Buku& a, const Buku& b, int kriteria) {
     return a.kode < b.kode;
 }
 
-// F6: selection sort manual, record buku ditukar utuh
 static void urutkan(DaftarBuku& d, int kriteria) {
     for (int i = 0; i < d.n - 1; i++) {
         int pilih = i;

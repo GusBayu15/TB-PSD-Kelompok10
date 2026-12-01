@@ -1,12 +1,8 @@
-// berkas.cpp: fitur tambahan, menyimpan dan memuat data dengan <fstream>
-// Format berkas: tiap bagian diawali #BUKU, #ANGGOTA, atau #TRANSAKSI,
-// lalu satu record per baris dengan pemisah '|'.
 #include <iostream>
 #include <fstream>
 #include "sipus.h"
 using namespace std;
 
-// Tanda '|' dipakai sebagai pemisah, jadi diganti '/' kalau ada di teks
 static string aman(const string& s) {
     string hasil = s;
     for (int i = 0; i < (int)hasil.length(); i++) {
@@ -44,7 +40,6 @@ bool simpanData(const DaftarBuku& b, const DaftarAnggota& a,
     return f.good();
 }
 
-// Memecah baris berdasarkan '|'. Nilai kembalian = jumlah bagian.
 static int pecah(const string& baris, string bagian[], int maks) {
     int n = 0;
     string kata = "";
@@ -61,8 +56,6 @@ static int pecah(const string& baris, string bagian[], int maks) {
     return n + 1;
 }
 
-// Mengubah teks menjadi bilangan bulat tidak negatif.
-// false kalau teks kosong atau berisi selain angka.
 static bool keAngka(const string& s, int& hasil) {
     if (s == "" || s.length() > 9) return false;
     hasil = 0;
@@ -94,7 +87,7 @@ static bool bacaAnggota(const string& baris, DaftarAnggota& a) {
     x.id = p[0];
     x.nama = p[1];
     x.prodi = p[2];
-    x.sedangPinjam = 0;         // dihitung ulang dari transaksi
+    x.sedangPinjam = 0;         
     return tambahAnggota(a, x);
 }
 
@@ -129,8 +122,6 @@ static bool bacaTransaksi(const string& baris, DaftarTransaksi& t) {
     return true;
 }
 
-// Daftar harus sudah diinisialisasi dan masih kosong.
-// barisRusak = jumlah baris yang dilewati karena isinya tidak valid.
 bool muatData(DaftarBuku& b, DaftarAnggota& a, DaftarTransaksi& t,
               const string& namaBerkas, int& barisRusak) {
     barisRusak = 0;
@@ -138,7 +129,7 @@ bool muatData(DaftarBuku& b, DaftarAnggota& a, DaftarTransaksi& t,
     if (!f) return false;
 
     string baris;
-    int bagian = 0;             // 1 = buku, 2 = anggota, 3 = transaksi
+    int bagian = 0;            
     while (getline(f, baris)) {
         if (baris != "" && baris[baris.length() - 1] == '\r') {
             baris = baris.substr(0, baris.length() - 1);
@@ -155,7 +146,6 @@ bool muatData(DaftarBuku& b, DaftarAnggota& a, DaftarTransaksi& t,
         if (!ok) barisRusak++;
     }
 
-    // sedangPinjam dihitung dari transaksi yang belum selesai
     for (int i = 0; i < t.n; i++) {
         if (t.data[i].selesai) continue;
         Anggota* ag = cariAnggota(a, t.data[i].idAnggota);

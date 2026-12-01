@@ -213,7 +213,6 @@ void menuAnggota(DaftarAnggota& anggota) {
     } while (pilih != 0);
 }
 
-// Membaca tanggal dengan format "hari bulan tahun", contoh 3 10 2026
 Tanggal bacaTanggal(const string& prompt) {
     while (true) {
         string s = bacaBaris(prompt);
@@ -353,7 +352,7 @@ void menuLaporan(const DaftarBuku& buku, const DaftarAnggota& anggota,
         } else if (pilih == 3) {
             string id = bacaTeks("ID anggota : ");
             if (inputHabis) return;
-            string namaAg = "";      // dicari tanpa mengubah data
+            string namaAg = "";  
             for (int i = 0; i < anggota.n; i++) {
                 if (anggota.data[i].id == id) namaAg = anggota.data[i].nama;
             }
@@ -370,7 +369,6 @@ void menuLaporan(const DaftarBuku& buku, const DaftarAnggota& anggota,
     } while (pilih != 0);
 }
 
-// F6: daftar buku bisa diurutkan dulu sebelum ditampilkan
 void menuDaftarBuku(DaftarBuku& buku) {
     if (buku.n == 0) {
         tampilBuku(buku);
@@ -387,7 +385,6 @@ void menuDaftarBuku(DaftarBuku& buku) {
     tampilBuku(buku);
 }
 
-// F5: cari berdasarkan potongan judul atau berdasarkan kode
 void menuCariBuku(DaftarBuku& buku) {
     int pilih;
     do {
@@ -407,7 +404,7 @@ void menuCariBuku(DaftarBuku& buku) {
                 cout << ">> Format kode harus BK-xxx, contoh BK-001.\n";
                 continue;
             }
-            urutkanKode(buku);   // binary search butuh data yang urut
+            urutkanKode(buku);  
             int pos = binarySearchKode(buku.data, 0, buku.n - 1, kode);
             if (pos == -1) {
                 cout << ">> Buku dengan kode " << kode
