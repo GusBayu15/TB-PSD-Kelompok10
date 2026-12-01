@@ -1,4 +1,4 @@
-// sipus.h - definisi tipe data dan prototipe fungsi
+// sipus.h (definisi tipe data dan prototipe fungsi)
 #ifndef SIPUS_H
 #define SIPUS_H
 
@@ -9,6 +9,7 @@ const int JML_KATEGORI = 5;    // Ukuran baris rekap
 const int JML_BULAN = 12;      // Ukuran kolom rekap
 const int MAKS_PINJAM = 3;     // Batas buku/anggota
 const int DENDA_HARIAN = 1000; // Rupiah per hari
+const int LAMA_PINJAM = 7;     // (T) Lama pinjam dalam hari
 
 struct Tanggal {
     int hari, bulan, tahun;
@@ -28,7 +29,7 @@ struct Anggota {
     string id;         // Format "AG-001"
     string nama;
     string prodi;
-    int sedangPinjam;  // Maksimum MAKS_PINJAM
+    int sedangPinjam; 
 };
 
 struct Transaksi {
@@ -41,7 +42,6 @@ struct Transaksi {
     int denda;
 };
 
-// Pembungkus array dinamis: alamat, isi, kapasitas
 struct DaftarBuku {
     Buku* data; int n, kapasitas;
 };
@@ -54,7 +54,6 @@ struct DaftarTransaksi {
     Transaksi* data; int n, kapasitas;
 };
 
-// ---- Modul Buku (Mahasiswa A) ----
 void inisialisasi(DaftarBuku& d, int kapasitasAwal);
 void bebaskan(DaftarBuku& d);
 bool tambahBuku(DaftarBuku& d, const Buku& b);
@@ -64,14 +63,18 @@ void cariJudul(const DaftarBuku& d, const string& kata);
 void urutkanKode(DaftarBuku& d);
 int binarySearchKode(const Buku arr[], int kiri,
                      int kanan, const string& kode);
-// Tambahan kelompok (T) untuk F1
+
 void perbesar(DaftarBuku& d);
 bool kodeBukuValid(const string& kode);
 bool ubahBuku(DaftarBuku& d, const string& kode, const Buku& baru);
 void tampilBuku(const DaftarBuku& d);
 string namaKategoriBuku(int kategori);
+// Tambahan kelompok (T) untuk F5 dan F6 (Milestone 4)
+string hurufKecil(const string& s);
+bool judulCocok(const string& judul, const string& kata);
+void urutkanJudul(DaftarBuku& d);
+void urutkanDipinjam(DaftarBuku& d);
 
-// ---- Modul Anggota & Transaksi (Mahasiswa B) ----
 bool pinjamBuku(DaftarTransaksi& t, DaftarBuku& b,
                 DaftarAnggota& a, const string& idAg,
                 const string& kodeBk, const Tanggal& tgl);
@@ -81,7 +84,7 @@ bool kembalikanBuku(DaftarTransaksi& t, DaftarBuku& b,
 int selisihHari(const Tanggal& awal,
                 const Tanggal& akhir);
 int totalDendaRekursif(const Transaksi arr[], int n);
-// Tambahan kelompok (T) untuk F2 dan pengelolaan memori transaksi
+
 void inisialisasi(DaftarAnggota& d, int kapasitasAwal);
 void bebaskan(DaftarAnggota& d);
 void perbesar(DaftarAnggota& d);
@@ -94,10 +97,24 @@ void inisialisasi(DaftarTransaksi& t, int kapasitasAwal);
 void bebaskan(DaftarTransaksi& t);
 bool masihDipinjam(const DaftarTransaksi& t, const string& kodeBk);
 
-// ---- Modul Laporan (Mahasiswa B) ----
+void perbesar(DaftarTransaksi& t);
+bool tanggalValid(const Tanggal& tgl);
+Tanggal tambahHari(const Tanggal& tgl, int jumlahHari);
+void hitungDenda(const Tanggal& pinjam, const Tanggal& kembali,
+                 int& hariTelat, int& denda);
+Transaksi* cariTransaksi(DaftarTransaksi& t, int nomor);
+void tampilTransaksiAktif(const DaftarTransaksi& t);
+int riwayatRekursif(const Transaksi arr[], int n, const string& idAg);
+
 void isiRekap(const DaftarTransaksi& t,
               const DaftarBuku& b, int rekap[][JML_BULAN]);
 void tampilRekap(const int rekap[][JML_BULAN],
                  const string namaKategori[]);
+
+// Tambahan kelompok (T) untuk fitur tambahan penyimpanan berkas
+bool simpanData(const DaftarBuku& b, const DaftarAnggota& a,
+                const DaftarTransaksi& t, const string& namaBerkas);
+bool muatData(DaftarBuku& b, DaftarAnggota& a, DaftarTransaksi& t,
+              const string& namaBerkas, int& barisRusak);
 
 #endif
