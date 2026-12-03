@@ -2,6 +2,7 @@
 #include "sipus.h"
 using namespace std;
 
+// membuat array anggota dengan kapasitas awal 
 void inisialisasi(DaftarAnggota& d, int kapasitasAwal) {
     if (kapasitasAwal < 1) kapasitasAwal = 1;
     d.data = new Anggota[kapasitasAwal];
@@ -9,6 +10,7 @@ void inisialisasi(DaftarAnggota& d, int kapasitasAwal) {
     d.kapasitas = kapasitasAwal;
 }
 
+// mengembalikan memoriarray anggota
 void bebaskan(DaftarAnggota& d) {
     delete[] d.data;
     d.data = nullptr;
@@ -16,6 +18,7 @@ void bebaskan(DaftarAnggota& d) {
     d.kapasitas = 0;
 }
 
+// menggandakan kapasitas array anggota ketika penuh
 void perbesar(DaftarAnggota& d) {
     int kapasitasBaru = d.kapasitas * 2;
     Anggota* baru = new Anggota[kapasitasBaru];
